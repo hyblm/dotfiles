@@ -10,7 +10,6 @@
 
     .startup_cmds = .{
         .{ "/home/matyas/.config/kwm/kwm-status" },
-        .{ "foot -s" },
     },
 
     // null
@@ -111,7 +110,7 @@
 
             .click = .{
                 .left = .{ .spawn = .{ .argv = .{ "/home/matyas/.config/kwm/power-profile-menu" } } },
-                .middle = .{ .spawn = .{ .argv = .{ "footclient" } } },
+                .middle = .{ .spawn = .{ .argv = .{ "ghostty" } } },
             },
         },
 
@@ -1173,7 +1172,7 @@
                 .event = .{
                     .click = .{
                         .pressed = .{
-                            .spawn = .{ .argv = .{ "footclient" } },
+                            .spawn = .{ .argv = .{ "ghostty" } },
                         },
                     },
                 },
