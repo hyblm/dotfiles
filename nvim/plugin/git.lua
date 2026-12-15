@@ -78,6 +78,7 @@ vim.keymap.set("n", "<leader>gd", "<cmd>DiffviewOpen<cr>", { desc = "Open Diffvi
 vim.keymap.set("n", "<leader>gu", function()
   local cwd = vim.fn.getcwd()
   local win = vim.api.nvim_get_current_win()
+  vim.notify("Fetching remote changes…")
   vim.system({ "git", "fetch" }, { cwd = cwd, text = true }, function(result)
     vim.schedule(function()
       if result.code ~= 0 then
