@@ -13,6 +13,7 @@ picker("g<leader>", fzf.git_diff, "Git changes")
 
 picker("sf", fzf.files, "Find files")
 picker("sb", fzf.buffers, "Find buffers")
+picker("sT", fzf.tabs, "Find tabs")
 picker("sj", fzf.jumps, "Find jumps")
 picker("sC", fzf.changes, "Change list")
 picker("sg", fzf.live_grep, "Live grep")

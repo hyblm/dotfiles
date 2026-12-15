@@ -1,4 +1,7 @@
 local map = vim.keymap.set
+
+map("n", "<leader>xx", ":.lua<CR>", { desc = "Evaluate current line as Lua" })
+map("x", "<leader>x", ":lua<CR>", { desc = "Evaluate selection as Lua" })
 map("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
