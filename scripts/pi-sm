@@ -1,0 +1,14 @@
+#!/bin/sh
+# Private Linux runtime: pi-sm cannot discover Pi through the WSL launcher.
+set -eu
+root="${XDG_DATA_HOME:-$HOME/.local/share}/pi-nvim"
+if [ "${1:-}" = setup ]; then
+  exec npm install --prefix "$root" --ignore-scripts --legacy-peer-deps --save-exact \
+    @earendil-works/pi-coding-agent@1.10.0 @therealbrewerjack/pi-session-manager@0.4.3
+fi
+export PI_SM_PI_DIR="$root/node_modules/@earendil-works/pi-coding-agent"
+if [ ! -x "$root/node_modules/.bin/pi-sm" ]; then
+  echo 'Run pi-sm setup first' >&2
+  exit 1
+fi
+exec "$root/node_modules/.bin/pi-sm" "$@"
