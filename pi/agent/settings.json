@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "1.4.0",
-  "defaultProvider": "openai",
-  "defaultModel": "gpt-6-luna",
+  "lastChangelogVersion": "1.10.0",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6.2-sol",
   "defaultThinkingLevel": "low",
   "skills": [
     "~/.claude/plugins/marketplaces/wincent-claude-plugins/pi"

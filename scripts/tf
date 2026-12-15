@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+work="$HOME/.pi/work"
+mkdir -p -m 700 "$work"
+for resource in settings.json keybindings.json extensions themes; do
+    source="$HOME/.pi/agent/$resource"
+    if [ -e "$source" ] && [ ! -e "$work/$resource" ] && [ ! -L "$work/$resource" ]; then
+        ln -s "$source" "$work/$resource"
+    fi
+done
+exec pi --agent-dir "$work" "$@"
