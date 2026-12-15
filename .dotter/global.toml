@@ -101,6 +101,26 @@ ghostty = "~/.config/ghostty"
 [tmux.files]
 tmux = "~/.config/tmux"
 
+[dms.files."Wayland/dms/settings.json"]
+target = "~/.config/dms/settings.json"
+type = "symbolic"
+
+[dms.files."Wayland/dms/plugin_settings.json"]
+target = "~/.config/dms/plugin_settings.json"
+type = "symbolic"
+
+[dms.files."Wayland/dms/plugins.lock.json"]
+target = "~/.config/dms/plugins.lock.json"
+type = "symbolic"
+
+[dms.files."Wayland/dms/themes"]
+target = "~/.config/dms/themes"
+type = "symbolic"
+
+[mango.files."Wayland/mango/config.toml"]
+target = "~/.config/mango/config.toml"
+type = "symbolic"
+
 [niri.files]
 "Wayland/niri" = "~/.config/niri"
 [niri]

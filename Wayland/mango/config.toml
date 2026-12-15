@@ -1,0 +1,88 @@
+[global]
+blur = 1
+shadows = 0
+animations = 1
+layer_animations = 1
+sloppy_focus = 1
+warp_cursor = 1
+tap_to_click = 1
+trackpad_disable_while_typing = 1
+xkb_rules_layout = "us,cz"
+xkb_rules_variant = ",qwerty"
+xkb_rules_options = "grp:win_space_toggle,ctrl:nocaps"
+border_px = 1
+animation_type_close = zoom
+animation_duration_move = 200
+animation_duration_open = 200
+animation_duration_tag = 150
+border_radius = 3
+
+# Tab decorations matched to the current DMS palette.
+tab_bar_decorate_fg_color = 0xb3ab93ff
+tab_bar_decorate_bg_color = 0x1d190eff
+tab_bar_decorate_focus_fg_color = 0xded0a0ff
+tab_bar_decorate_focus_bg_color = 0x504622ff
+tab_bar_decorate_border_color = 0x4d4835ff
+tab_bar_decorate_border_width = 0
+tab_bar_decorate_corner_radius = 0
+tab_bar_height = 20
+tab_bar_decorate_font_desc = "DejaVu Sans 9"
+
+[bind.default]
+"SUPER+Return" = "spawn,ghostty +new-window"
+"SUPER+p" = "spawn,dms ipc call spotlight toggle"
+"SUPER+w" = "killclient"
+"SUPER+SHIFT+q" = "quit"
+"SUPER+r" = "reload_config"
+"SUPER+f" = "togglefullscreen"
+"SUPER+m" = "togglemaximizescreen"
+"SUPER+h" = "focusdir,left"
+"SUPER+j" = "focusdir,down"
+"SUPER+k" = "focusdir,up"
+"SUPER+l" = "focusdir,right"
+"SUPER+SHIFT+h" = "move_client,left"
+"SUPER+SHIFT+j" = "move_client,down"
+"SUPER+SHIFT+k" = "move_client,up"
+"SUPER+SHIFT+l" = "move_client,right"
+"SUPER+1" = "view,1,0"
+"SUPER+2" = "view,2,0"
+"SUPER+3" = "view,3,0"
+"SUPER+4" = "view,4,0"
+"SUPER+5" = "view,5,0"
+"SUPER+6" = "view,6,0"
+"SUPER+7" = "view,7,0"
+"SUPER+8" = "view,8,0"
+"SUPER+9" = "view,9,0"
+"SUPER+SHIFT+1" = "tag,1,0"
+"SUPER+SHIFT+2" = "tag,2,0"
+"SUPER+SHIFT+3" = "tag,3,0"
+"SUPER+SHIFT+4" = "tag,4,0"
+"SUPER+SHIFT+5" = "tag,5,0"
+"SUPER+SHIFT+6" = "tag,6,0"
+"SUPER+SHIFT+7" = "tag,7,0"
+"SUPER+SHIFT+8" = "tag,8,0"
+"SUPER+SHIFT+9" = "tag,9,0"
+
+# Laptop media and brightness keys.
+"NONE+XF86AudioRaiseVolume" = "spawn,wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
+"NONE+XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+"NONE+XF86AudioMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+"NONE+XF86AudioMicMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+"NONE+XF86AudioPlay" = "spawn,playerctl play-pause"
+"NONE+XF86AudioNext" = "spawn,playerctl next"
+"NONE+XF86AudioPrev" = "spawn,playerctl previous"
+"NONE+XF86AudioStop" = "spawn,playerctl stop"
+"NONE+XF86MonBrightnessUp" = "spawn,brightnessctl set +5%"
+"NONE+XF86MonBrightnessDown" = "spawn,brightnessctl --min-value=1 set 5%-"
+
+[mousebind.default]
+"SUPER+btn_left" = "moveresize,curmove"
+"SUPER+btn_right" = "moveresize,curresize"
+
+# DMS Include Configs
+[global]
+source = "./dms/input.conf"
+[global]
+source = "./dms/windowrules.conf"
+[global]
+source = "./dms/layout.conf"
