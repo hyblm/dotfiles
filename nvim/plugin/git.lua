@@ -75,6 +75,23 @@ require("neogit").setup({
 
 vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>", { desc = "Open Neogit status" })
 vim.keymap.set("n", "<leader>gd", "<cmd>DiffviewOpen<cr>", { desc = "Open Diffview" })
+vim.keymap.set("n", "<leader>gu", function()
+  local cwd = vim.fn.getcwd()
+  local win = vim.api.nvim_get_current_win()
+  vim.system({ "git", "fetch" }, { cwd = cwd, text = true }, function(result)
+    vim.schedule(function()
+      if result.code ~= 0 then
+        vim.notify("Git fetch failed: " .. vim.trim(result.stderr or ""), vim.log.levels.ERROR)
+        return
+      end
+      if not vim.api.nvim_win_is_valid(win) or vim.api.nvim_win_call(win, vim.fn.getcwd) ~= cwd then
+        vim.notify("Git fetch completed, but the original window or directory changed", vim.log.levels.WARN)
+        return
+      end
+      vim.api.nvim_win_call(win, function() vim.cmd("DiffviewOpen HEAD...@{upstream}") end)
+    end)
+  end)
+end, { desc = "Fetch and review upstream changes" })
 vim.keymap.set("n", "<leader>gD", "<cmd>DiffviewClose<cr>", { desc = "Close Diffview" })
 vim.keymap.set("n", "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", { desc = "Current file Git history" })
 vim.keymap.set("n", "<leader>gH", "<cmd>DiffviewFileHistory<cr>", { desc = "Git history" })
