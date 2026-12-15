@@ -1,40 +1,64 @@
 vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
+vim.lsp.enable({ "rust_analyzer", "stylua", "lua_ls", "clangd", "astro", "oxlint", "oxfmt", "ts_ls", "markdown_oxide" })
 
--- TODO: is it still necessary to call enable for each server?
-vim.lsp.enable("rust_analyzer")
-vim.lsp.enable("stylua")
-vim.lsp.enable("lua_ls")
-vim.lsp.enable("clangd")
-vim.lsp.enable("astro")
-vim.lsp.enable("oxlint")
-vim.lsp.enable("oxfmt")
-vim.lsp.enable("ts_ls")
-vim.lsp.enable("markdown_oxide")
-
-vim.keymap.set("n", "<leader>K", vim.lsp.buf.hover)
+vim.keymap.set("n", "<leader>k", vim.lsp.buf.hover, { desc = "Hover documentation" })
+vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename, { desc = "Rename symbol" })
+vim.keymap.set({ "n", "x" }, "<leader>a", vim.lsp.buf.code_action, { desc = "Code action" })
 vim.keymap.set("n", "<leader>th", function()
-  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-end)
+  local filter = { bufnr = 0 }
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
+end, { desc = "Toggle inlay hints" })
+
+local group = vim.api.nvim_create_augroup("hyblm.lsp", { clear = true })
+local highlights = vim.api.nvim_create_augroup("hyblm.references", { clear = true })
 
 vim.api.nvim_create_autocmd("LspAttach", {
-  callback = function(args)
-    local client = vim.lsp.get_client_by_id(args.data.client_id)
+  group = group,
+  callback = function(ev)
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
     if not client then
       return
     end
 
-    -- vim.keymap.set("n", "<S-K>", vim.lsp.buf.hover)
-
-    if client:supports_method("textDocument/definition") then
-      vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, desc = "Go to definition" })
+    local function map(method, lhs, action, desc)
+      if client:supports_method("textDocument/" .. method, ev.buf) then
+        vim.keymap.set("n", lhs, action, { buffer = ev.buf, desc = desc })
+      end
     end
+    map("definition", "gd", vim.lsp.buf.definition, "Go to definition")
+    map("declaration", "gD", vim.lsp.buf.declaration, "Go to declaration")
+    map("typeDefinition", "gy", vim.lsp.buf.type_definition, "Go to type definition")
 
-    if client:supports_method("textDocument/declaration") then
-      vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = args.buf, desc = "Go to declaration" })
+    if not client:supports_method("textDocument/documentHighlight", ev.buf) then
+      return
     end
+    vim.api.nvim_clear_autocmds({ group = highlights, buffer = ev.buf })
+    vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+      group = highlights,
+      buffer = ev.buf,
+      callback = function()
+        vim.lsp.buf.document_highlight()
+      end,
+    })
+    vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+      group = highlights,
+      buffer = ev.buf,
+      callback = function()
+        vim.lsp.buf.clear_references()
+      end,
+    })
+  end,
+})
 
-    if client:supports_method("textDocument/typeDefinition") then
-      vim.keymap.set("n", "gy", vim.lsp.buf.type_definition, { buffer = args.buf, desc = "Go to type definition" })
+vim.api.nvim_create_autocmd("LspDetach", {
+  group = group,
+  callback = function(ev)
+    for _, client in ipairs(vim.lsp.get_clients({ bufnr = ev.buf, method = "textDocument/documentHighlight" })) do
+      if client.id ~= ev.data.client_id then
+        return
+      end
     end
+    vim.api.nvim_clear_autocmds({ group = highlights, buffer = ev.buf })
+    vim.api.nvim_buf_call(ev.buf, vim.lsp.buf.clear_references)
   end,
 })
