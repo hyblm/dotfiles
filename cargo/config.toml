@@ -1,3 +1,6 @@
+[registries]
+# microanalysis-cargo = { index = "https://czbrn-artifactory.emea.thermo.com/artifactory/git/microanalysis_cargo.git" }
+microanalysis-cargo = { index = "sparse+https://czbrn-artifactory.emea.thermo.com/artifactory/api/cargo/microanalysis_cargo/index/" }
 [build]
-target-dir = ".cargo/target"
-rustc-wrapper = "sccache"
+#target-dir = ".cargo/target"
+#rustc-wrapper = "sccache"
