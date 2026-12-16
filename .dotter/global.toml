@@ -1,7 +1,10 @@
 [helpers]
 
 [default]
-depends = ["scripts"]
+depends = ["scripts", "powertoys"]
+
+# File mappings are only loaded by the Windows include.
+[powertoys]
 
 [scripts.files]
 scripts = "~/.local/bin/"

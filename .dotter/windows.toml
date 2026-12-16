@@ -1,3 +1,7 @@
+[powertoys.files."powertoys/keyboard-manager.json"]
+target = "~/AppData/Local/Microsoft/PowerToys/Keyboard Manager/default.json"
+type = "template"
+
 [helix.files]
 "helix" = "~/AppData/Roaming/helix/"
 

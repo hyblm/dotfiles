@@ -1,0 +1,28 @@
+{
+  "remapKeys": {
+    "inProcess": [
+      { "originalKeys": "20", "newRemapKeys": "162" }
+    ]
+  },
+  "remapKeysToText": { "inProcess": [] },
+  "remapShortcuts": {
+    "global": [
+      {
+        "originalKeys": "91;13",
+        "exactMatch": false,
+        "operationType": 1,
+        "runProgramElevationLevel": 0,
+        "runProgramAlreadyRunningAction": 0,
+        "runProgramStartWindowType": 0,
+        "runProgramFilePath": "alacritty",
+        "runProgramArgs": "",
+        "runProgramStartInDir": "",
+        "unicodeText": "*Unsupported*"
+      },
+      { "originalKeys": "91;70", "exactMatch": false, "newRemapKeys": "122" },
+      { "originalKeys": "260;81", "exactMatch": false, "operationType": 0, "newRemapKeys": "18;115" }
+    ],
+    "appSpecific": []
+  },
+  "remapShortcutsToText": { "global": [], "appSpecific": [] }
+}

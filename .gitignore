@@ -2,3 +2,5 @@
 .dotter/cache.toml
 .dotter/cache
 *.elc
+/powertoys/ObsidianQuickCapture/bin/
+/powertoys/ObsidianQuickCapture/obj/
