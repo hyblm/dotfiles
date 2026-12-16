@@ -1,4 +1,14 @@
 {
+  "tabs": {
+    "git_status": true
+  },
+  "title_bar": {
+    "show_branch_status_icon": false
+  },
+  "status_bar": {
+    "show_active_file": false,
+    "line_endings_button": true
+  },
   "cli_default_open_behavior": "existing_window",
   "wsl_connections": [
     {
@@ -12,7 +22,22 @@
         },
         {
           "paths": [
+            "/home/hybl/code/ca-backend-compose-salty"
+          ]
+        },
+        {
+          "paths": [
             "/home/hybl/code/ca-backend-tools"
+          ]
+        },
+        {
+          "paths": [
+            "/home/hybl/code/ebsdsw-2918-rust-client"
+          ]
+        },
+        {
+          "paths": [
+            "/home/hybl/code/ebsdsw-3024-iceoryx2"
           ]
         },
         {
@@ -22,7 +47,37 @@
         },
         {
           "paths": [
+            "/home/hybl/code/unify-salty/data-storage-service"
+          ]
+        },
+        {
+          "paths": [
+            "/home/hybl/code/unify-salty/ebsd-job-manager-service"
+          ]
+        },
+        {
+          "paths": [
+            "/home/hybl/code/unify-salty/ebsd-xt-bridge-simulator"
+          ]
+        },
+        {
+          "paths": [
             "/home/hybl/code/unify-salty/microscope-control-service"
+          ]
+        },
+        {
+          "paths": [
+            "/home/hybl/code/unify-salty/project-service"
+          ]
+        },
+        {
+          "paths": [
+            "/home/hybl/code/unify-salty/timepix-detector-simulator"
+          ]
+        },
+        {
+          "paths": [
+            "/home/hybl/code/unify-salty/timepix2-detector-service"
           ]
         }
       ]

@@ -37,6 +37,13 @@
     },
   },
   {
+    "context": "AcpThread > Editor",
+    "bindings": {
+      // Allow Wispr Flow's clipboard paste in the agent input only.
+      "ctrl-v": "editor::Paste",
+    },
+  },
+  {
     "context": "Editor && vim_mode == normal",
     "bindings": {
       // HELIX-compat mappings from nvim/lua/hyblm/keymaps.lua.
