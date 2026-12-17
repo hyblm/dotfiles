@@ -124,6 +124,10 @@ type = "symbolic"
 target = "~/.config/mango/config.toml"
 type = "symbolic"
 
+[mango.files."Wayland/mango/kanshi.conf"]
+target = "~/.config/mango/kanshi.conf"
+type = "symbolic"
+
 [niri.files]
 "Wayland/niri" = "~/.config/niri"
 [niri]

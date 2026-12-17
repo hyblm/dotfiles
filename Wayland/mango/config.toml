@@ -1,4 +1,6 @@
 [global]
+# Kanshi owns output placement/rotation and handles dock hotplug events.
+exec_once = "kanshi -c ~/.config/mango/kanshi.conf"
 blur = 1
 shadows = 0
 animations = 1
@@ -86,3 +88,8 @@ source = "./dms/input.conf"
 source = "./dms/windowrules.conf"
 [global]
 source = "./dms/layout.conf"
+# Do not source DMS outputs: they would override the kanshi profiles.
+[global]
+source = "./dms/outputs.conf"
+[global]
+source = "./dms/cursor.conf"
