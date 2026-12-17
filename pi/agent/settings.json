@@ -1,11 +1,8 @@
 {
   "lastChangelogVersion": "1.10.0",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.2-sol",
+  "defaultModel": "gpt-6.1-sol",
   "defaultThinkingLevel": "low",
-  "skills": [
-    "~/.claude/plugins/marketplaces/wincent-claude-plugins/pi"
-  ],
   "hideThinkingBlock": false,
   "theme": "zenbones-light/zenbones-dark",
   "deviceId": "39c3a254-bb26-4e89-9a35-1e1fa6063020"

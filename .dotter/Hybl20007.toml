@@ -1,2 +1,2 @@
 includes = [".dotter/windows.toml"]
-packages = ["default", "cargo", "zed", "nu", "emacs", "nvim"]
+packages = ["default", "cargo", "agents", "zed", "nu", "emacs", "nvim"]

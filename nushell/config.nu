@@ -44,7 +44,7 @@ use 'C:\Users\hybl\AppData\Roaming\dystroy\broot\config\launcher\nushell\br' *
 
 # Seed the work profile without requiring Windows symlink privileges.
 def --wrapped tf [...args: string] {
-  let pi_home = ($nu.home-dir | path join '.pi')
+  let pi_home = ('~/.pi' | path expand)
   let work = ($pi_home | path join 'work')
   mkdir $work
   for resource in [settings.json keybindings.json extensions themes] {
