@@ -436,9 +436,9 @@
   "screenPreferences": {},
   "showOnLastDisplay": {},
   "displayProfiles": {},
-  "displayProfileAutoSelect": false,
+  "displayProfileAutoSelect": true,
   "displayShowDisconnected": false,
-  "displaySnapToEdge": true,
+  "displaySnapToEdge": false,
   "connectedFrameBarStyleBackups": {},
   "barConfigs": [
     {
@@ -448,11 +448,17 @@
       "position": 3,
       "screenPreferences": [
         {
+          "name": "DP-4",
+          "model": "Unknown",
+          "modelIndex": 0
+        },
+        {
           "name": "eDP-1",
-          "model": "Unknown"
+          "model": "Unknown",
+          "modelIndex": 1
         }
       ],
-      "showOnLastDisplay": true,
+      "showOnLastDisplay": false,
       "leftWidgets": [
         {
           "id": "launcherButton",
@@ -467,7 +473,7 @@
         {
           "id": "workspaceSwitcher",
           "enabled": true,
-          "showWorkspaceIndex": false,
+          "showWorkspaceIndex": true,
           "showWorkspaceName": false,
           "showWorkspacePadding": false,
           "showWorkspaceApps": false,
@@ -479,13 +485,13 @@
           "workspaceFollowFocus": false,
           "showOccupiedWorkspacesOnly": false,
           "reverseScrolling": false,
-          "dwlShowAllTags": false,
+          "dwlShowAllTags": true,
           "workspaceActiveAppHighlightEnabled": false,
           "workspaceColorMode": "default",
           "workspaceFocusedCustomColor": "#6750A4",
-          "workspaceOccupiedColorMode": "none",
+          "workspaceOccupiedColorMode": "primary",
           "workspaceOccupiedCustomColor": "#625B71",
-          "workspaceUnfocusedColorMode": "default",
+          "workspaceUnfocusedColorMode": "schh",
           "workspaceUnfocusedCustomColor": "#49454E",
           "workspaceUrgentColorMode": "default",
           "workspaceUrgentCustomColor": "#B3261E",
@@ -505,7 +511,10 @@
           "workspaceUnfocusedMonitorBorderEnabled": false,
           "workspaceUnfocusedMonitorBorderColor": "primary",
           "workspaceUnfocusedMonitorBorderCustomColor": "#6750A4",
-          "workspaceUnfocusedMonitorBorderThickness": 2
+          "workspaceUnfocusedMonitorBorderThickness": 2,
+          "workspaceIndicatorStyle": "cards",
+          "workspaceIndicatorCompact": true,
+          "overflowMode": "section"
         },
         {
           "id": "focusedWindow",
@@ -619,7 +628,9 @@
       "dot": false,
       "hoverPopouts": false,
       "surfaceColor": "default",
-      "widgetStyle": "pills"
+      "widgetStyle": "pills",
+      "hideOnLastDisplay": false,
+      "barInsetPadding": -1
     },
     {
       "id": "dot1797245665914",
@@ -627,7 +638,16 @@
       "enabled": false,
       "position": 3,
       "screenPreferences": [
-        "all"
+        {
+          "name": "eDP-1",
+          "model": "Unknown",
+          "modelIndex": 1
+        },
+        {
+          "name": "DP-4",
+          "model": "Unknown",
+          "modelIndex": 0
+        }
       ],
       "showOnLastDisplay": true,
       "leftWidgets": [
@@ -1026,12 +1046,12 @@
     {
       "id": "dock",
       "name": "Dock",
-      "enabled": false,
+      "enabled": true,
       "screenPreferences": [
         "all"
       ],
       "showOnLastDisplay": true,
-      "position": 1,
+      "position": 2,
       "mode": "compact",
       "middleClickAction": "close",
       "taskbarAlign": "center",
@@ -1039,17 +1059,17 @@
       "iconSize": 40,
       "spacing": 8,
       "itemSpacing": 8,
-      "margin": 0,
+      "margin": 8,
       "bottomGap": 0,
-      "transparency": 1,
-      "followInterfaceStyle": true,
-      "autoHide": false,
+      "transparency": 0.8,
+      "followInterfaceStyle": false,
+      "autoHide": true,
       "smartAutoHide": false,
-      "useOverlayLayer": false,
+      "useOverlayLayer": true,
       "editOnRightClick": false,
-      "showOnFullscreen": false,
+      "showOnFullscreen": true,
       "openOnOverview": false,
-      "groupByApp": false,
+      "groupByApp": true,
       "separatePinnedAndRunningApps": false,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
@@ -1058,7 +1078,7 @@
       "borderColor": "surfaceText",
       "borderOpacity": 1,
       "borderThickness": 1,
-      "launcherEnabled": false,
+      "launcherEnabled": true,
       "launcherLogoMode": "apps",
       "launcherLogoCustomPath": "",
       "launcherLogoColorOverride": "",
@@ -1068,12 +1088,12 @@
       "maxVisibleApps": 0,
       "maxVisibleRunningApps": 0,
       "showOverflowBadge": true,
-      "showTrash": false,
-      "trashFileManager": "default",
+      "showTrash": true,
+      "trashFileManager": "thunar",
       "trashCustomCommand": "",
       "magnification": false,
-      "magnificationScale": 130,
-      "magnificationProfile": "parabolic",
+      "magnificationScale": 110,
+      "magnificationProfile": "gaussian",
       "magnificationExpand": false,
       "order": [],
       "widgets": [
@@ -1085,7 +1105,9 @@
         {
           "id": "dock_apps",
           "widgetId": "appsDock",
-          "enabled": true
+          "enabled": true,
+          "appsDockColorizeActive": true,
+          "runningAppsCurrentWorkspace": false
         },
         {
           "id": "dock_trash",
@@ -1099,7 +1121,7 @@
   "dmsWindowsFloatingSeeded": [
     "mango"
   ],
-  "mouseNaturalScroll": true,
+  "mouseNaturalScroll": false,
   "interfaceStyle": "expressive",
   "density": "comfortable",
   "sectionDividerOpacity": 0.1,
