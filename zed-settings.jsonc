@@ -1,4 +1,5 @@
 {
+  "diff_view_style": "unified",
   "tabs": {
     "git_status": true
   },
@@ -121,8 +122,8 @@
     "play_sound_when_agent_done": "never",
     "model_parameters": [],
   },
-  "helix_mode": true,
-  "vim_mode": false,
+  "helix_mode": false,
+  "vim_mode": true,
   "preferred_line_length": 100,
   "soft_wrap": "editor_width",
   "show_wrap_guides": true,
