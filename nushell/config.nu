@@ -41,6 +41,21 @@ source ~/.zoxide.nu
 
 {{#if dotter.windows}}
 use 'C:\Users\hybl\AppData\Roaming\dystroy\broot\config\launcher\nushell\br' *
+
+# Seed the work profile without requiring Windows symlink privileges.
+def --wrapped tf [...args: string] {
+  let pi_home = ($nu.home-dir | path join '.pi')
+  let work = ($pi_home | path join 'work')
+  mkdir $work
+  for resource in [settings.json keybindings.json extensions themes] {
+    let source = ($pi_home | path join 'agent' $resource)
+    let target = ($work | path join $resource)
+    if ($source | path exists) and not ($target | path exists) {
+      cp --recursive $source $target
+    }
+  }
+  ^pi --agent-dir $work ...$args
+}
 {{/if}}
 
 {{#if dotter.linux}}
