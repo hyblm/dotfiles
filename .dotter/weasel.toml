@@ -1,1 +1,1 @@
-packages = ["nvim", "bat", "cargo", "agents"]
+packages = ["nvim", "bat", "cargo", "agents", "bash"]

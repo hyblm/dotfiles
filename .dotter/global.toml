@@ -40,6 +40,9 @@ depends = ["nu", "fonts"]
 [nu.files]
 nushell = "~/.config/nushell"
 
+[bash.files]
+"bash/bashrc" = "~/.bashrc"
+
 [nu]
 depends = ["starship", "helix", "nvim"]
 
