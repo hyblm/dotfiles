@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# DMS Spotlight quick capture -> Obsidian's Unique note creator.
+set -u
+
+# Avoid opening multiple capture prompts from repeated key presses.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/obsidian-capture-${UID}.lock"
+flock -n 9 || exit 0
+
+text=$(dms dmenu --prompt-only --disable-history \
+    --prompt "Obsidian" --icon edit_note \
+    --placeholder "Capture a thought…" \
+    --mesg "Ctrl+Enter to capture · Escape to cancel" \
+    --keybind '1=ctrl+Return')
+status=$?
+# DMS returns 10 for custom key 1, 0 for ordinary Enter.
+case "$status" in
+    0|10) ;;
+    1) exit 0 ;;
+    *) notify-send "Obsidian capture" "Could not open the DMS prompt."; exit "$status" ;;
+esac
+[[ "$text" =~ [^[:space:]] ]] || exit 0
+
+# Preserve the draft before contacting Obsidian, including on timeout/failure.
+umask 077
+drafts="${XDG_STATE_HOME:-$HOME/.local/state}/obsidian-capture"
+mkdir -p "$drafts" || exit 1
+draft=$(mktemp "$drafts/draft-XXXXXXXX.txt") || exit 1
+printf '%s\n' "$text" > "$draft" || exit 1
+
+result=$(timeout 30s obsidian unique vault=Notes "content=$text" 2>&1)
+status=$?
+if (( status == 0 )) && [[ ! "$result" =~ (^|$'\n')(Error:|ERROR:) ]]; then
+    rm -- "$draft"
+    notify-send "Obsidian capture" "Saved a unique note in Notes."
+else
+    notify-send -u critical "Obsidian capture failed" "Your text is saved in $draft"
+    printf 'Obsidian capture failed (status %s): %s\nDraft: %s\n' "$status" "$result" "$draft" >&2
+    exit 1
+fi

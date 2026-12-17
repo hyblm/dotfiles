@@ -33,6 +33,7 @@ tab_bar_decorate_font_desc = "DejaVu Sans 9"
 [bind.default]
 "SUPER+Return" = "spawn,ghostty +new-window"
 "SUPER+p" = "spawn,dms ipc call spotlight toggle"
+"SUPER+SHIFT+o" = "spawn,~/.local/bin/obsidian-capture"
 "SUPER+w" = "killclient"
 "SUPER+SHIFT+q" = "quit"
 "SUPER+r" = "reload_config"
