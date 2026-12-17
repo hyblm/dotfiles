@@ -3,6 +3,34 @@ vim.pack.add({ "https://github.com/ibhagwan/fzf-lua" })
 local fzf = require("fzf-lua")
 fzf.setup({ fzf_colors = true })
 
+vim.ui.select = function(items, opts, on_choice)
+  if #items <= 1 then
+    return on_choice(items[1], #items == 1 and 1 or nil)
+  end
+
+  opts = opts or {}
+  local entries = {}
+  for i, item in ipairs(items) do
+    local label = opts.format_item and opts.format_item(item) or tostring(item)
+    entries[i] = ("%d. %s"):format(i, label:gsub("[\r\n]", " "))
+  end
+
+  fzf.fzf_exec(entries, {
+    prompt = (opts.prompt or "Select one"):gsub(":%s*$", "") .. "> ",
+    no_hide = true,
+    fzf_opts = {
+      ["--no-multi"] = true,
+      ["--select-1"] = true,
+    },
+    keymap = { fzf = { ["result"] = 'transform:if [ "$FZF_MATCH_COUNT" -eq 1 ]; then echo accept; fi' } },
+    actions = { ["enter"] = function() end },
+    fn_selected = function(selected)
+      local index = selected and selected[1] and tonumber(selected[1]:match("^(%d+)%."))
+      on_choice(index and items[index], index)
+    end,
+  })
+end
+
 local function picker(keys, action, desc, mode)
   vim.keymap.set(mode or "n", "<leader>" .. keys, function()
     action()

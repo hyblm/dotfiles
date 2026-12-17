@@ -3,6 +3,7 @@ local sm = require('hyblm.pi_client')
 local inbox = require('hyblm.pi_inbox')
 local active, prompt_win, response_win, preview
 local sessions = {}
+local prompt_float = false
 local profiles = { personal = 'agent', thermo = 'work' }
 
 local function valid(win)
@@ -37,7 +38,7 @@ end
 local function bar(s, status)
   if not valid(prompt_win) or api.nvim_win_get_buf(prompt_win) ~= s.buf then return end
   local badge = s.profile == 'thermo' and '%#DiagnosticError#■ THERMO' or '%#DiagnosticOk#● PERSONAL'
-  local title = vim.fs.basename(s.cwd) .. ' · ' .. (s.model or '')
+  local title = (s.name or vim.fs.basename(s.cwd)) .. ' · ' .. (s.model or '')
   vim.wo[prompt_win].winbar = badge .. '%*  ' .. title:gsub('%%', '%%%%') .. '%=' .. status:gsub('%%', '%%%%') .. '  '
 end
 
@@ -57,7 +58,7 @@ end
 local function update(s, row)
   if active ~= s or row.id ~= s.id then return end
   local previous = s.state
-  s.state, s.pid, s.model = row.state, row.pid, row.modelLabel
+  s.state, s.pid, s.model, s.name = row.state, row.pid, row.modelLabel, row.name
   if s.model and not s.model:find(' · ', 1, true) then s.model = s.model .. ' · off' end
   local status = row.tool and row.tool.name or row.state
   if row.state == 'waiting' then
@@ -79,14 +80,54 @@ local function send(s)
   local text = vim.trim(table.concat(api.nvim_buf_get_lines(s.buf, 0, -1, false), '\n'))
   if text == '' then return end
   local tick = api.nvim_buf_get_changedtick(s.buf)
+  local submitted_win = prompt_win
   s.sending = true
+  render('## Prompt\n\n' .. text .. '\n\n---\n\n*Waiting for response…*')
   bar(s, 'Sending…')
   s.client.request({ type = 'send', session = s.id, text = text }, function()
     s.sending = false
     if api.nvim_buf_is_valid(s.buf) and api.nvim_buf_get_changedtick(s.buf) == tick then
       api.nvim_buf_set_lines(s.buf, 0, -1, false, { '' })
+      if active == s and prompt_win == submitted_win and valid(prompt_win)
+          and api.nvim_win_get_config(prompt_win).relative ~= '' then
+        vim.cmd.stopinsert()
+        api.nvim_win_hide(prompt_win)
+        prompt_win = nil
+      end
     end
   end)
+end
+
+local function show_prompt(s)
+  if valid(prompt_win) then
+    local floating = api.nvim_win_get_config(prompt_win).relative ~= ''
+    if floating ~= prompt_float then
+      api.nvim_win_hide(prompt_win)
+      prompt_win = nil
+    end
+  end
+  if not valid(prompt_win) then
+    local config = { split = 'below', height = 6 }
+    if prompt_float then
+      local width = math.max(1, math.min(100, vim.o.columns - 4))
+      local height = math.max(1, math.min(10, vim.o.lines - 6))
+      config = {
+        relative = 'editor', width = width, height = height,
+        row = math.max(0, math.floor((vim.o.lines - height) / 2) - 1),
+        col = math.max(0, math.floor((vim.o.columns - width) / 2)),
+        border = 'rounded', style = 'minimal', title = ' Pi prompt · Ctrl-S send ', title_pos = 'center',
+      }
+    end
+    prompt_win = api.nvim_open_win(s.buf, true, config)
+  else
+    api.nvim_win_set_buf(prompt_win, s.buf)
+    api.nvim_set_current_win(prompt_win)
+  end
+  -- mini.clue skips unlisted scratch buffers by default.
+  if _G.MiniClue then MiniClue.enable_buf_triggers(s.buf) end
+  vim.wo[prompt_win].wrap = true
+  vim.wo[prompt_win].number = false
+  vim.wo[prompt_win].relativenumber = false
 end
 
 local function open(profile, dir, id, cwd)
@@ -101,17 +142,7 @@ local function open(profile, dir, id, cwd)
       vim.keymap.set({ 'n', 'i' }, lhs, function() send(s) end, { buffer = s.buf, desc = 'Send to Pi' })
     end
   end
-  if not valid(prompt_win) or vim.bo[api.nvim_win_get_buf(prompt_win)].filetype ~= 'pi_prompt' then
-    prompt_win = api.nvim_open_win(s.buf, true, { split = 'below', height = 6 })
-  else
-    api.nvim_win_set_buf(prompt_win, s.buf)
-    api.nvim_set_current_win(prompt_win)
-  end
-  -- mini.clue skips unlisted scratch buffers by default.
-  if _G.MiniClue then MiniClue.enable_buf_triggers(s.buf) end
-  vim.wo[prompt_win].wrap = true
-  vim.wo[prompt_win].number = false
-  vim.wo[prompt_win].relativenumber = false
+  show_prompt(s)
   bar(s, 'Connecting…')
   if not preview or not api.nvim_buf_is_valid(preview) then preview = scratch('markdown') end
   render('*' .. profile:upper() .. ' · ' .. id .. '*')
@@ -148,6 +179,24 @@ local function configure(kind)
     end)
   end)
 end
+
+api.nvim_create_user_command('PiRename', function(opts)
+  local s = active
+  if not s or not s.client then return vim.notify('Open a Pi session first') end
+  local function rename(name)
+    if name == nil then return end
+    name = vim.trim(name)
+    if name == '' then return vim.notify('Session name cannot be empty', vim.log.levels.WARN) end
+    if not s.client then return vim.notify('Pi session disconnected', vim.log.levels.WARN) end
+    s.client.request({ type = 'rename', session = s.id, name = name }, function()
+      s.name = name
+      vim.notify('Pi session renamed: ' .. name)
+    end)
+  end
+  if opts.args ~= '' then rename(opts.args)
+  else vim.ui.input({ prompt = 'Pi session name: ', default = s.name or '' }, rename) end
+end, { nargs = '*' })
+vim.keymap.set('n', '<leader>ie', '<cmd>PiRename<CR>', { desc = 'Rename Pi session' })
 
 api.nvim_create_user_command('PiModel', function() configure('model') end, {})
 api.nvim_create_user_command('PiThinking', function() configure('thinking') end, {})
@@ -197,18 +246,38 @@ for name, new in pairs({ PiNew = true, PiSessions = false }) do
   api.nvim_create_user_command(name, function(opts) choose(opts.args, new) end,
     { nargs = '?', complete = function() return { 'personal', 'thermo' } end })
 end
-api.nvim_create_user_command('Pi', function()
+local function toggle_prompt(floating)
+  prompt_float = floating
   if not active then return choose('', false) end
-  if valid(prompt_win) and api.nvim_win_get_buf(prompt_win) == active.buf and active.client then
+  if valid(prompt_win) and api.nvim_win_get_buf(prompt_win) == active.buf and active.client
+      and (api.nvim_win_get_config(prompt_win).relative ~= '') == floating then
+    vim.cmd.stopinsert()
     api.nvim_win_hide(prompt_win)
     prompt_win = nil
     return
   end
-  open(active.profile, active.dir, active.id, active.cwd)
-end, {})
+  if active.client then
+    show_prompt(active)
+    bar(active, 'Ctrl-S send · Esc <leader>i help')
+    vim.cmd.startinsert()
+  else
+    open(active.profile, active.dir, active.id, active.cwd)
+  end
+end
+api.nvim_create_user_command('Pi', function() toggle_prompt(false) end, {})
+api.nvim_create_user_command('PiFloat', function() toggle_prompt(true) end, {})
 api.nvim_create_user_command('PiResponse', function()
   if not active then return end
-  if not api.nvim_buf_is_valid(preview) then
+  local gui = _G.nvright_preview
+  if gui and gui.toggle and gui.open and gui.buf == preview then
+    gui.toggle(false)
+    return
+  elseif not (gui and gui.toggle) and valid(response_win) then
+    api.nvim_win_hide(response_win)
+    response_win = nil
+    return
+  end
+  if not preview or not api.nvim_buf_is_valid(preview) then
     preview = scratch('markdown')
     if active.client then transcript(active) end
   end
@@ -224,6 +293,8 @@ api.nvim_create_user_command('PiAttach', function()
   vim.cmd.startinsert()
 end, {})
 vim.keymap.set('n', '<leader>ii', '<cmd>Pi<CR>', { desc = 'Toggle Pi prompt' })
+vim.keymap.set('n', '<leader>ir', '<cmd>PiResponse<CR>', { desc = 'Toggle Pi preview' })
+vim.keymap.set('n', '<leader>if', '<cmd>PiFloat<CR>', { desc = 'Toggle floating Pi prompt' })
 vim.keymap.set('n', '<leader>in', '<cmd>PiNew<CR>', { desc = 'New Pi session' })
 inbox.setup({ open = open, new = function() choose('', true) end })
 api.nvim_create_user_command('PiInbox', inbox.open, {})
